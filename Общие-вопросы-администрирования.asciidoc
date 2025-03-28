@@ -567,20 +567,20 @@ end;
 
 Откат транзакций 
 
-select usn,
-       state,
-       undoblockstotal "Total",
-       undoblocksdone "Done",
-       undoblockstotal-undoblocksdone "ToDo",
-       decode(cputime,0,''unknown'',sysdate+(((undoblockstotal-undoblocksdone) / (undoblocksdone / cputime)) / 86400)) "Estimated"
-  from v$fast_start_transactions
+`select usn,`
+       `state,`
+       `undoblockstotal "Total",`
+       `undoblocksdone "Done",`
+       `undoblockstotal-undoblocksdone "ToDo",`
+       `decode(cputime,0,''unknown'',sysdate+(((undoblockstotal-undoblocksdone) / (undoblocksdone / cputime)) / 86400)) "Estimated"`
+  `from v$fast_start_transactions`
 
 Транзакции по которым не удалось корректно провести откат
 
-  select ktuxeusn,
-       ktuxeslt,
-        ktuxesqn,
-       ktuxesta,
-       ktuxesiz
-from x$ktuxe
-where ktuxesta <> 'INACTIVE' and ktuxecfl like '%EAD%' order by ktuxesiz asc
+`  select ktuxeusn,`
+       `ktuxeslt,`
+        `ktuxesqn,`
+       `ktuxesta,`
+       `ktuxesiz`
+`from x$ktuxe`
+`where ktuxesta <> 'INACTIVE' and ktuxecfl like '%EAD%' order by ktuxesiz asc`
