@@ -3,4 +3,4 @@
   *  [Oracle](oracle)
     * 1
     *  [Общие вопросы администрирования](Общие-вопросы-администрирования)
-  * [PostgeSQL] (PostgeSQL)
+  * [PostgeSQL](PostgeSQL)
